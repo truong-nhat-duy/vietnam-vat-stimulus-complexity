@@ -1,5 +1,10 @@
 # vietnam-vat-stimulus-complexity
 
+[![Working Paper PDF](https://img.shields.io/badge/Working%20Paper-PDF-b31b1b?logo=adobeacrobatreader&logoColor=white)](https://truong-nhat-duy.github.io/vietfin-analytics/paper/Truong_2026_Vietnam_VAT_Stimulus_Complexity.pdf)
+[![Interactive Portal](https://img.shields.io/badge/Interactive%20Portal-VietFin%20Analytics-0f766e?logo=duckdb&logoColor=white)](https://truong-nhat-duy.github.io/vietfin-analytics/)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Replication%20Package-181717?logo=github)](https://github.com/truong-nhat-duy/vietnam-vat-stimulus-complexity)
+[![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-blue.svg)](LICENSE)
+
 Replication package and manuscript for:
 
 > *Who Benefits from Fiscal Stimulus in Emerging Markets? Heterogeneous Effects of Vietnam's Post-COVID VAT Cut Across Economic Complexity and Listed-to-Formal Firm Regimes*
@@ -8,6 +13,14 @@ Evaluation of the conditional average treatment effects (CATE) of Vietnam's
 temporary two-percentage-point VAT reduction (10% -> 8%) on the financial
 performance and risk-adjusted returns of listed non-financial corporations,
 2018-2025.
+
+### Quick Access Links
+- **Working Paper (Compiled PDF — Direct View/Download):** [`Truong_2026_Vietnam_VAT_Stimulus_Complexity.pdf`](https://truong-nhat-duy.github.io/vietfin-analytics/paper/Truong_2026_Vietnam_VAT_Stimulus_Complexity.pdf) *(mirror in repo: [`paper/main.pdf`](paper/main.pdf))*
+- **Interactive Companion Explorer (DuckDB-Wasm):** [`https://truong-nhat-duy.github.io/vietfin-analytics/`](https://truong-nhat-duy.github.io/vietfin-analytics/)
+- **Verified Econometric & Causal ML Estimates (JSON):** [`outputs/vietfin_cross_ml.json`](outputs/vietfin_cross_ml.json) *(hosted mirror: [`vietfin_cross_ml.json`](https://truong-nhat-duy.github.io/vietfin-analytics/data/vietfin_cross_ml.json))*
+- **Source Code & LaTeX Manuscript Repository:** [`https://github.com/truong-nhat-duy/vietnam-vat-stimulus-complexity`](https://github.com/truong-nhat-duy/vietnam-vat-stimulus-complexity)
+
+---
 
 ## 1. Research Overview & Identification Design
 
@@ -44,18 +57,18 @@ cross-sectional CATE variation across pre-policy balance-sheet profiles.
 | Firms in CausalForestDML (balanced pre/post) | 1,331 | `econml_causal_forest.outcomes[*].n_firms` |
 
 The 85 financial-intermediary figure quoted in the manuscript draft reflects an
-earlier data snapshot; the verified snapshot produced 81. All tables must be
-generated from `outputs/vietfin_cross_ml.json` and `data/processed/
-vietfin_nonfin_panel.parquet` rather than hard-coded counts.
+earlier data snapshot; the verified snapshot produced 81. All tables are
+generated dynamically from [`outputs/vietfin_cross_ml.json`](outputs/vietfin_cross_ml.json)
+and `data/processed/vietfin_nonfin_panel.parquet` rather than hard-coded counts.
 
 ## 2. Four-Layer Data Architecture
 
 | Layer | Dataset / Source | Observation unit | Coverage | Role |
 |---|---|---|---|---|
 | 1 | VietFin Gold Lakehouse (`data/raw/vietfin_gold.duckdb`) | Listed firm-year (`RATIO_YEAR`) and daily prices | 2018-2025 | VAS ratios, leverage, liquidity, efficiency, Sharpe (`R_f = 3%`) |
-| 2 | GSO Vietnam Enterprise Survey (VES) aggregates | Industry-year (VSIC 2-digit) | 2018-2024 | Listed-vs-formal benchmark |
-| 3 | Harvard Growth Lab Atlas | Export product-year (HS) mapped to VSIC | 2018-2024 | PCI / ECI / RCA, anchored at 2019 |
-| 4 | World Bank WDI | Country-year (Vietnam) | 2018-2025 | Macro sensitivity checks |
+| 2 | GSO Vietnam Enterprise Survey (VES) aggregates ([`ves_sector.csv`](data/external/ves_sector.csv)) | Industry-year (VSIC 2-digit) | 2018-2024 | Listed-vs-formal benchmark |
+| 3 | Harvard Growth Lab Atlas ([`harvard_pci.csv`](data/external/harvard_pci.csv)) | Export product-year (HS) mapped to VSIC | 2018-2024 | PCI / ECI / RCA, anchored at 2019 |
+| 4 | World Bank WDI ([`worldbank_wdi_template.csv`](data/external/templates/worldbank_wdi_template.csv)) | Country-year (Vietnam) | 2018-2025 | Macro sensitivity checks |
 
 Layer-1 hygiene is deterministic: `ratio_type = 'RATIO_YEAR'` only (quarter = 5),
 duplicates on `(ticker, year)` dropped keeping the last record, financial
@@ -75,67 +88,19 @@ vietnam-vat-stimulus-complexity/
 ├── .github/workflows/ci.yml
 ├── data/
 │   ├── raw/                  # vietfin_gold.duckdb (git-ignored)
-│   ├── external/             # crosswalk, VES, PCI, WDI
+│   ├── external/             # sector_crosswalk.csv, ves_sector.csv, harvard_pci.csv
 │   │   └── templates/
 │   └── processed/            # vietfin_nonfin_panel.parquet (git-ignored)
-├── outputs/vietfin_cross_ml.json
+├── outputs/
+│   └── vietfin_cross_ml.json # Verified PyFixest, EconML & TreeSHAP results
 ├── paper/
-│   ├── main.tex
-│   ├── tables/ tab1_*.tex ... tab7_*.tex
-│   └── figures/ fig1..fig3 (pdf/png)
+│   ├── main.tex              # Economic Modelling manuscript source
+│   ├── main.pdf              # Compiled manuscript PDF
+│   ├── references.bib        # BibTeX bibliography
+│   ├── tables/               # tab1_policy_timeline.tex ... tab9_robustness.tex
+│   └── figures/              # fig1..fig3 (300-DPI vector PDF & PNG)
 └── src/
     ├── 00_build_sector_crosswalk.py
     ├── 01_build_cross_dataset_ml.py
     ├── 02_populate_latex_paper.py
     └── 03_generate_figures.py
-```
-
-## 4. Environment Setup & One-Command Replication
-
-```powershell
-# 1. Python environment (Windows)
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -U pip
-pip install -e .
-
-# 2. Drop the VietFin Gold database at data/raw/vietfin_gold.duckdb
-#    (from the data-holder backup; not redistributed here)
-
-# 3. Run the full pipeline (templates -> crosswalk -> estimates -> figures -> LaTeX -> PDF)
-make all
-```
-
-Equivalent CLI steps:
-
-```powershell
-python src/00_build_sector_crosswalk.py --init-templates
-python src/01_build_cross_dataset_ml.py
-python src/03_generate_figures.py
-python src/02_populate_latex_paper.py
-# LaTeX: xelatex twice then bibtex once (see paper/README or Makefile target pdf)
-```
-
-Without the private database, `01_build_cross_dataset_ml.py` emits a
-`awaiting_crosswalk` bundle; `02_populate_latex_paper.py` then leaves visible
-`---` / `{?token?}` placeholders and logs them in its audit output.
-
-## 5. Data Availability & Confidentiality Statement
-
-No confidential survey microdata are redistributed. `data/raw/` and
-`data/processed/` are git-ignored; only code, templates, aggregated JSON outputs,
-the manuscript, and figures are public. Access to `vietfin_gold.duckdb` requires
-authorization from the data provider.
-
-## 6. Citation
-
-BibTeX entry in `CITATION.cff` and `references.bib`; recommended citation:
-
-> Truong, N. D. (2026). *Who Benefits from Fiscal Stimulus in Emerging Markets?
-> Heterogeneous Effects of Vietnam's Post-COVID VAT Cut Across Economic
-> Complexity and Listed-to-Formal Firm Regimes* (Version 1.0.0).
-> https://github.com/truong-nhat-duy/vietnam-vat-stimulus-complexity
-
-## 7. Dual License
-
-Code: MIT. Manuscript, tables, and figures: CC BY 4.0 (see `LICENSE`).
