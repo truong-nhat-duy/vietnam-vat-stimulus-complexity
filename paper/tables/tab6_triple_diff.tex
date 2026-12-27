@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Triple-Difference Estimates: Economic Complexity Moderation (\texttt{pyfixest\_did.triple\_diff\_pci})}
+  \label{tab:triple_diff}
+  \begin{threeparttable}
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lcccc}
+      \toprule
+      Regression Term & (1) Net Margin (\%) & (2) ROE (\%) & (3) ROA (\%) & (4) Gross Margin (\%) \\
+      \midrule
+      $\text{Treated}_s \times \text{Post}_t$ ($\hat{\beta}_1$, \texttt{base\_did\_estimate}) & --- (---) & --- (---) & --- (---) & --- (---) \\
+      $\text{Treated}_s \times \text{Post}_t \times \text{PCI}_{s,2019}$ ($\hat{\beta}_3$, \texttt{estimate}) & --- (---) & --- (---) & --- (---) & --- (---) \\
+      $\text{PCI}_{s,2019} \times \text{Post}_t$ ($\hat{\beta}_2$) & Yes & Yes & Yes & Yes \\
+      Firm FE, Year FE \& Lagged Controls & Yes & Yes & Yes & Yes \\
+      Observations (\texttt{n\_obs}) & --- & --- & --- & --- \\
+      \bottomrule
+    \end{tabular}%
+    }
+    \begin{tablenotes}
+      \footnotesize
+      \item \textit{Notes:} Populated from \texttt{pyfixest\_did.triple\_diff\_pci}. $\text{PCI}_{s,2019}$ is anchored at pre-pandemic 2019 export weights to prevent policy-induced endogeneity. Cluster-robust standard errors (\texttt{VSIC} 2-digit) in parentheses.
+    \end{tablenotes}
+  \end{threeparttable}
+\end{table}

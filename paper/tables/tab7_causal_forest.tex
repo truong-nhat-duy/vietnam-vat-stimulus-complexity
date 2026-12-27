@@ -1,0 +1,39 @@
+\begin{table}[htbp]
+  \centering
+  \caption{\texttt{CausalForestDML} CATE Distribution, Quartile Profiles, and \texttt{SHAP} Drivers (\texttt{econml\_causal\_forest})}
+  \label{tab:causal_forest}
+  \begin{threeparttable}
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lcccc}
+      \toprule
+      \multicolumn{5}{l}{\textit{Panel A: CATE Distribution Summary}} \\
+      Metric & Net Margin (\%) & ROE (\%) & ROA (\%) & Gross Margin (\%) \\
+      \midrule
+      Overall ATE (\texttt{ate}) & --- & --- & --- & --- \\
+      Mean / SD of $\hat{\tau}(X_i)$ (\texttt{cate\_mean} / \texttt{cate\_std}) & --- / --- & --- / --- & --- / --- & --- / --- \\
+      10th / 50th / 90th Percentiles (\texttt{p10}/\texttt{p50}/\texttt{p90}) & ---/---/--- & ---/---/--- & ---/---/--- & ---/---/--- \\
+      Balanced Pre/Post Firms (\texttt{n\_firms}) & --- & --- & --- & --- \\
+      \midrule
+      \multicolumn{5}{l}{\textit{Panel B: Predicted CATE Quartiles (Net Margin)}} \\
+      Quartile Profile & Q1 (Lowest) & Q2 & Q3 & Q4 (Highest) \\
+      \midrule
+      Mean / Median CATE (\texttt{mean\_cate} / \texttt{median\_cate}, pp) & --- / --- & --- / --- & --- / --- & --- / --- \\
+      Mean Pre-Policy Debt/Equity (\texttt{mean\_pre\_de}) & --- & --- & --- & --- \\
+      Mean Pre-Policy Current Ratio (\texttt{mean\_pre\_cr}) & --- & --- & --- & --- \\
+      Mean Pre-Policy Harvard $\text{PCI}_{2019}$ (\texttt{mean\_pre\_pci}) & --- & --- & --- & --- \\
+      \midrule
+      \multicolumn{5}{l}{\textit{Panel C: Top Pre-Policy \texttt{SHAP} Drivers of $\hat{\tau}(X_i)$}} \\
+      Feature Rank & Rank 1 Feature & Rank 2 Feature & Rank 3 Feature & Rank 4 Feature \\
+      \midrule
+      Feature Name (\texttt{shap\_global\_importance}) & --- & --- & --- & --- \\
+      Mean $|\phi_{i,j}|$ Attribution (pp) & --- & --- & --- & --- \\
+      \bottomrule
+    \end{tabular}%
+    }
+    \begin{tablenotes}
+      \footnotesize
+      \item \textit{Notes:} Populated from \texttt{econml\_causal\_forest.outcomes[outcome]}. All conditioning covariates in $X_i$ are averaged strictly over $2019\text{--}2021$ prior to policy enactment to prevent target leakage.
+    \end{tablenotes}
+  \end{threeparttable}
+\end{table}

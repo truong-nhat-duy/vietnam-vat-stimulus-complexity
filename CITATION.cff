@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: |
+  Who Benefits from Fiscal Stimulus in Emerging Markets? Heterogeneous Effects of Vietnam's Post-COVID VAT Cut Across Economic Complexity and Listed-to-Formal Firm Regimes
+message: If you use this replication package, crosswalk, or econometric pipeline, please cite it using the metadata from this file.
+type: software
+authors:
+  - family-names: Truong
+    given-names: Nhat Duy
+    affiliation: Fulbright School of Public Policy and Management (FSPPM) & University of Economics Ho Chi Minh City (UEH)
+repository-code: "https://github.com/truong-nhat-duy/vietnam-vat-stimulus-complexity"
+url: "https://truong-nhat-duy.github.io/vietfin-analytics/"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-27
+keywords:
+  - causal-inference
+  - difference-in-differences
+  - econml
+  - pyfixest
+  - treeshap
+  - economic-complexity
+  - vat-policy
+  - vietnam-economy

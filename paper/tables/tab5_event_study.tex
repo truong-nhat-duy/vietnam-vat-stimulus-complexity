@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Dynamic Event-Study Estimates Normalized to 2021 (\texttt{pyfixest\_did.event\_studies})}
+  \label{tab:event_study}
+  \begin{threeparttable}
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{llcccc}
+      \toprule
+      Event Year ($\tau$) & Statutory Policy Regime & (1) Net Margin (\%) $\hat{\delta}_\tau$ (SE) & (2) ROE (\%) $\hat{\delta}_\tau$ (SE) & (3) ROA (\%) $\hat{\delta}_\tau$ (SE) & (4) Gross Margin (\%) $\hat{\delta}_\tau$ (SE) \\
+      \midrule
+      $\tau = 2018$ & Pre-COVID Baseline (10\% VAT) & --- (---) & --- (---) & --- (---) & --- (---) \\
+      $\tau = 2019$ & Pre-COVID Baseline (10\% VAT) & --- (---) & --- (---) & --- (---) & --- (---) \\
+      $\tau = 2020$ & COVID-19 Shock (10\% VAT) & --- (---) & --- (---) & --- (---) & --- (---) \\
+      $\tau = 2021$ & \textbf{Reference Year} (10\% VAT) & \textbf{0.000} (---) & \textbf{0.000} (---) & \textbf{0.000} (---) & \textbf{0.000} (---) \\
+      $\tau = 2022$ & Phase 1 Launch ($11/12\text{ mos.}$ at 8\%) & --- (---) & --- (---) & --- (---) & --- (---) \\
+      $\tau = 2023$ & \textbf{6-Mo. Suspension} ($6/12\text{ mos.}$ at 8\%) & --- (---) & --- (---) & --- (---) & --- (---) \\
+      $\tau = 2024$ & Full Extension ($12/12\text{ mos.}$ at 8\%) & --- (---) & --- (---) & --- (---) & --- (---) \\
+      $\tau = 2025$ & Continuation ($6/12\text{ mos.}$ H1 at 8\%) & --- (---) & --- (---) & --- (---) & --- (---) \\
+      \midrule
+      Pre-Trend $F$-test & $H_0: \delta_{2018}=\delta_{2019}=\delta_{2020}=0$ & --- ($p = ---$) & --- ($p = ---$) & --- ($p = ---$) & --- ($p = ---$) \\
+      \bottomrule
+    \end{tabular}%
+    }
+    \begin{tablenotes}
+      \footnotesize
+      \item \textit{Notes:} Populated from \texttt{pyfixest\_did.event\_studies[outcome].series}. Standard errors clustered at the \texttt{VSIC} 2-digit level in parentheses.
+    \end{tablenotes}
+  \end{threeparttable}
+\end{table}

@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Four-Layer Integrated Data Architecture}
+  \label{tab:data_layers}
+  \small
+  \begin{tabularx}{\textwidth}{>{\bfseries}l l l c X}
+    \toprule
+    Layer & Dataset \& Source & Observation Unit & Coverage & Primary Variables \& Analytical Role \\
+    \midrule
+    Layer 1 & \textbf{VietFin Gold Lakehouse} (\texttt{vietfin\_gold.duckdb}) & Listed firm-year ($N = 1,505$) \& daily prices ($1.90\text{M}$ rows) & 2018--2025 & Audited VAS profitability (\texttt{ROE}, \texttt{ROA}, gross/EBIT/net margins), leverage (\texttt{D/E}), liquidity (\texttt{CR}), efficiency (\texttt{AT}), market cap, and annualized Sharpe ratios ($R_f = 3\%$). \\
+    Layer 2 & \textbf{GSO Vietnam Enterprise Survey (VES)} & Formal-sector industry-year (\texttt{VSIC 2-digit}) & 2018--2024 & Enterprise counts, mean revenue, labor productivity, capital intensity, and sector-wide net margins/ROA used to benchmark the listed-vs-formal absorption gap. \\
+    Layer 3 & \textbf{Harvard Growth Lab Atlas} & Export product-year (\texttt{HS92/HS12}) mapped to \texttt{VSIC} & 2018--2024 & Product Complexity Index ($\text{PCI}$), Economic Complexity Index ($\text{ECI}$), Revealed Comparative Advantage ($\text{RCA}$), and exports fixed at 2019 baselines. \\
+    Layer 4 & \textbf{World Bank WDI} & National macro-year (Vietnam) & 2018--2025 & Real GDP growth, CPI inflation, real lending interest rates, private credit (\% GDP), and net FDI inflows (\% GDP) for macro sensitivity checks. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

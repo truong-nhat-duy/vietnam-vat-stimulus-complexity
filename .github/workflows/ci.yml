@@ -1,0 +1,42 @@
+name: Replication Integrity Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile-check Python sources
+        run: |
+          python -m py_compile src/00_build_sector_crosswalk.py
+          python -m py_compile src/01_build_cross_dataset_ml.py
+          python -m py_compile src/02_populate_latex_paper.py
+          python -m py_compile src/03_generate_figures.py
+
+      - name: Verify CLI entry points
+        run: |
+          python src/01_build_cross_dataset_ml.py --help
+          python src/02_populate_latex_paper.py --help
+          python src/03_generate_figures.py --help
+
+      - name: Verify LaTeX manuscript structure
+        run: |
+          python - <<'PY'
+          src = open("paper/main.tex", encoding="utf-8").read()
+          assert "\\begin{document}" in src, "Missing begin{document}"
+          assert "\\end{document}" in src, "Missing end{document}"
+          assert "\\bibliography{references}" in src, "Missing bibliography"
+          print("LaTeX structure OK")
+          PY

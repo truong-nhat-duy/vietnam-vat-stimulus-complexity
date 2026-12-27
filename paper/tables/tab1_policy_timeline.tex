@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Statutory Timeline and Annual Dosage Intensity of Vietnam's 8\% VAT Policy (2018--2025)}
+  \label{tab:policy_timeline}
+  \begin{threeparttable}
+    \small
+    \begin{tabularx}{\textwidth}{>{\bfseries}l l X c c X}
+      \toprule
+      Policy Phase & Fiscal Period & Legal Instrument & Treated Rate & Dosage ($D_t$) & Role in Empirical Design \\
+      \midrule
+      Pre-Pandemic & 2018--2019 & Law on VAT (Standard) & 10\% & $0/12$ & Pre-COVID structural benchmark \& parallel-trend check \\
+      Pandemic Shock & 2020--2021 & Law on VAT (Standard) & 10\% & $0/12$ & Pre-treatment reference (2021 normalized to zero) \\
+      Phase 1 (Launch) & Feb--Dec 2022 & Res. 43/2022/QH15 \& Decree 15/2022/ND-CP & 8\% & $11/12$ & Initial full-scale treatment shock \\
+      Phase 2 (Hiatus) & Jan--Jun 2023 (10\%); Jul--Dec 2023 (8\%) & Expiration; Res. 101/2023/QH15 \& Decree 44/2023/ND-CP & 10\% $\to$ 8\% & $6/12$ & Partial-dosage test (expected attenuation vs. 2022/2024) \\
+      Phase 3 (Extension) & Jan--Dec 2024 & Decrees 94/2023/ND-CP \& 72/2024/ND-CP & 8\% & $12/12$ & Full-year persistence \& adaptation test \\
+      Phase 4 (Continue) & Jan--Jun 2025\tnote{*} & Decree 180/2024/ND-CP & 8\% & $6/12$ & Post-recovery durability check \\
+      \bottomrule
+    \end{tabularx}
+    \begin{tablenotes}
+      \footnotesize
+      \item[*] \textit{Notes:} Coverage extends through the latest audited fiscal year available in the VietFin Gold Lakehouse (\texttt{RATIO\_YEAR}, 2018--2025), with quarterly TTM filings used in robustness checks to exploit the exact January--June 2023 statutory pause.
+    \end{tablenotes}
+  \end{threeparttable}
+\end{table}

@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Robustness, Placebo, and Sensitivity Diagnostics}
+  \label{tab:robustness}
+  \begin{threeparttable}
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{llccc}
+      \toprule
+      Diagnostic Check & Specification / Method & Net Margin (\%) Est. (SE) & ROE (\%) Est. (SE) & Validation Criterion \\
+      \midrule
+      (1) Temporal Placebo & $2018\text{--}2021$ sample; fake post $\ge 2020$ (\texttt{placebo\_pre\_trend}) & --- (---) & --- (---) & Statistically indistinguishable from zero \\
+      (2) \texttt{HonestDiD} Bounds & \citet{rambachan2023honestdid} relative magnitudes ($\bar{M} = 1.0$) & --- & --- & 95\% robust CI excludes zero \\
+      (3) B2C vs. B2B Split & Direct consumer (\texttt{B2C}) treated sectors only & --- (---) & --- (---) & Stronger margin retention than B2B \\
+      (4) Entropy-Balanced DiD & Reweighted on $2018\text{--}2021$ profitability \& leverage & --- (---) & --- (---) & Consistent sign and magnitude with Table~\ref{tab:baseline_did} \\
+      (5) Causal Refutation & Unobserved confounder \& 80\% subsample refuter & --- & --- & ATE stability within 10\% of baseline \\
+      \bottomrule
+    \end{tabular}%
+    }
+    \begin{tablenotes}
+      \footnotesize
+      \item \textit{Notes:} Row (1) populates directly from \texttt{pyfixest\_did.placebo\_pre\_trend}. Rows (2)--(5) summarize sensitivity checks executed on the non-financial panel.
+    \end{tablenotes}
+  \end{threeparttable}
+\end{table}

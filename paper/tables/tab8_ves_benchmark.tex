@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Cross-Layer Benchmarking: Listed Corporations (\texttt{VietFin}) vs. Formal Sector (\texttt{GSO VES})}
+  \label{tab:ves_benchmark}
+  \begin{threeparttable}
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lccccccc}
+      \toprule
+      \texttt{VSIC} 2-Digit Sector Group & VAT Status & Listed Firms & VES Firms & Listed Margin (\%) & VES Margin (\%) & Gap (pp) & Post-2022 Shift (pp) \\
+      \midrule
+      Food \& Beverage (\texttt{VSIC 10--11}) & Treated (8\%) & --- & --- & --- & --- & --- & --- \\
+      Textiles \& Apparel (\texttt{VSIC 13--15}) & Treated (8\%) & --- & --- & --- & --- & --- & --- \\
+      Wholesale \& Retail (\texttt{VSIC 45--47}) & Treated (8\%) & --- & --- & --- & --- & --- & --- \\
+      Hospitality \& Food (\texttt{VSIC 55--56}) & Treated (8\%) & --- & --- & --- & --- & --- & --- \\
+      Basic \& Fabricated Metals (\texttt{VSIC 24--25}) & Control (10\%) & --- & --- & --- & --- & --- & --- \\
+      ICT \& Telecom (\texttt{VSIC 61--63}) & Control (10\%) & --- & --- & --- & --- & --- & --- \\
+      Real Estate Activities (\texttt{VSIC 68}) & Control (10\%) & --- & --- & --- & --- & --- & --- \\
+      \bottomrule
+    \end{tabular}%
+    }
+    \begin{tablenotes}
+      \footnotesize
+      \item \textit{Notes:} Populated from \texttt{cross\_benchmarks.ves\_comparison.records}. \texttt{Gap (pp)} equals \texttt{listed\_median\_net\_margin\_pct} minus \texttt{ves\_net\_margin\_pct}.
+    \end{tablenotes}
+  \end{threeparttable}
+\end{table}
