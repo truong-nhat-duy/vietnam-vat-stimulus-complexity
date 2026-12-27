@@ -14,11 +14,11 @@ temporary two-percentage-point VAT reduction (10% -> 8%) on the financial
 performance and risk-adjusted returns of listed non-financial corporations,
 2018-2025.
 
-### Quick Access Links
-- **Working Paper (Compiled PDF — Direct View/Download):** [`Truong_2026_Vietnam_VAT_Stimulus_Complexity.pdf`](https://truong-nhat-duy.github.io/vietfin-analytics/paper/Truong_2026_Vietnam_VAT_Stimulus_Complexity.pdf) *(mirror in repo: [`paper/main.pdf`](paper/main.pdf))*
+### Research & Data Links
+- **Working Paper (Compiled PDF):** [`Truong_2026_Vietnam_VAT_Stimulus_Complexity.pdf`](https://truong-nhat-duy.github.io/vietfin-analytics/paper/Truong_2026_Vietnam_VAT_Stimulus_Complexity.pdf) *(in-repo copy: [`paper/main.pdf`](paper/main.pdf))*
 - **Interactive Companion Explorer (DuckDB-Wasm):** [`https://truong-nhat-duy.github.io/vietfin-analytics/`](https://truong-nhat-duy.github.io/vietfin-analytics/)
-- **Verified Econometric & Causal ML Estimates (JSON):** [`outputs/vietfin_cross_ml.json`](outputs/vietfin_cross_ml.json) *(hosted mirror: [`vietfin_cross_ml.json`](https://truong-nhat-duy.github.io/vietfin-analytics/data/vietfin_cross_ml.json))*
-- **Source Code & LaTeX Manuscript Repository:** [`https://github.com/truong-nhat-duy/vietnam-vat-stimulus-complexity`](https://github.com/truong-nhat-duy/vietnam-vat-stimulus-complexity)
+- **Verified Econometric & Causal ML Estimates (JSON):** [`outputs/vietfin_cross_ml.json`](outputs/vietfin_cross_ml.json) *(web mirror: [`vietfin_cross_ml.json`](https://truong-nhat-duy.github.io/vietfin-analytics/data/vietfin_cross_ml.json))*
+- **Replication Package & LaTeX Source:** [`https://github.com/truong-nhat-duy/vietnam-vat-stimulus-complexity`](https://github.com/truong-nhat-duy/vietnam-vat-stimulus-complexity)
 
 ---
 
@@ -56,9 +56,9 @@ cross-sectional CATE variation across pre-policy balance-sheet profiles.
 | Firms in PyFixest baseline (non-missing lagged controls) | 1,378 / 9,048 obs | `pyfixest_did.baseline_did` |
 | Firms in CausalForestDML (balanced pre/post) | 1,331 | `econml_causal_forest.outcomes[*].n_firms` |
 
-The 85 financial-intermediary figure quoted in the manuscript draft reflects an
-earlier data snapshot; the verified snapshot produced 81. All tables are
-generated dynamically from [`outputs/vietfin_cross_ml.json`](outputs/vietfin_cross_ml.json)
+The 85 financial-intermediary figure quoted in an earlier draft reflects an
+initial snapshot; the verified snapshot produced 81. All tables are generated
+programmatically from [`outputs/vietfin_cross_ml.json`](outputs/vietfin_cross_ml.json)
 and `data/processed/vietfin_nonfin_panel.parquet` rather than hard-coded counts.
 
 ## 2. Four-Layer Data Architecture
